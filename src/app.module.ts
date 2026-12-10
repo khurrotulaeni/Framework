@@ -20,6 +20,8 @@ import { OrdersModule } from './orders/orders.module.js';
 import { OrderItemsModule } from './order-items/order-items.module.js';
 import { PaymentsModule } from './payments/payments.module.js';
 import { ShipmentsModule } from './shipments/shipments.module.js';
+import { RolesModule } from './roles/roles.module.js';
+import { PermissionsModule } from './permissions/permissions.module.js';
 
 @Module({
   imports: [BooksModule, 
@@ -50,7 +52,7 @@ TypeOrmModule.forRootAsync({
 
     autoLoadEntities: true,
 
-    synchronize: configService.get<string>('NODE_ENV') === 'development'
+    synchronize: false
   })
 }),
     
@@ -75,6 +77,10 @@ OrderItemsModule,
 PaymentsModule,
     
 ShipmentsModule,
+    
+RolesModule,
+    
+PermissionsModule,
 
   ],
   controllers: [AppController],
